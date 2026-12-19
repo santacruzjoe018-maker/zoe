@@ -1,0 +1,45 @@
+ZOE: GUÍA DE LANZAMIENTO (paso a paso)
+======================================
+Qué trae este paquete
+  Zoe Avanzada/      La app (la misma que ya usas) con aviso en segundo plano.
+  servidor/          El servidor que guarda tu clave y deja entrar con Google (ver su LEEME).
+  instalador/        Zoe.iss: crea "Instalar-Zoe.exe", un instalador de verdad.
+  .github/workflows/ Crea ese instalador automáticamente en GitHub (sin instalar nada).
+  sitio/             Página de descarga + Privacidad + Términos (lista para publicar).
+  Configurar-Dueno.bat  Pone tu servidor y tu ID de Google dentro de la app.
+  LISTA-DE-PRUEBAS.txt  Qué probar en varias computadoras antes de abrirla al público.
+
+ORDEN RECOMENDADO
+ 1. Servidor: sigue servidor/LEEME-SERVIDOR.txt (clave oculta + Google). ~30 min.
+ 2. Ejecuta Configurar-Dueno.bat (pega la dirección del servidor y tu ID de Google).
+ 3. Textos legales: abre Zoe Avanzada\programa\Zoe.html con el Bloc de notas, busca
+    [NOMBRE O EMPRESA], [CORREO DE CONTACTO] y [FECHA] y cámbialos (también en sitio\privacidad.html
+    y sitio\terminos.html). Pide a un abogado que los revise antes de publicar.
+ 4. Instalador .exe, dos caminos:
+    a) En tu Windows: instala Inno Setup (jrsoftware.org), abre instalador\Zoe.iss, cambia
+       PON-AQUI-TU-NOMBRE y pulsa Compilar. Sale instalador\salida\Instalar-Zoe.exe.
+    b) Con GitHub: crea un repositorio, sube TODO este paquete, ve a Actions -> "Instalador de Zoe"
+       -> Run workflow. Descargas Instalar-Zoe.exe del resultado. Para publicar una versión:
+       crea una etiqueta v1.0.0 y aparece en "Releases" con el .exe.
+ 5. Pruebas: haz LISTA-DE-PRUEBAS.txt en al menos 3 computadoras distintas.
+ 6. Sitio web: sube la carpeta "sitio" a GitHub Pages, Netlify o Cloudflare Pages (gratis).
+    En sitio\index.html cambia TU-USUARIO/zoe por la dirección real de tu repositorio.
+ 7. Lanzamiento cerrado: dáselo primero a 5-10 personas y arregla lo que encuentren.
+
+FIRMA DIGITAL (quita el aviso "editor desconocido")
+  Windows desconfía de los instaladores sin firma. Cuesta dinero cada año (certificado de
+  firma de código de una entidad como Sectigo, DigiCert o Azure Trusted Signing). El flujo de GitHub
+  ya sabe firmar: guarda el certificado .pfx (en base64) como secreto CERT_PFX_BASE64 y su
+  contraseña como CERT_PASSWORD. Mientras tanto, las personas pueden pulsar
+  "Más información -> Ejecutar de todas formas".
+
+ACTUALIZACIONES
+  Hoy se actualiza instalando la versión nueva encima (los datos y ajustes se conservan). Para
+  que se actualice sola hace falta un paso más (revisar una versión nueva al abrir) que conviene
+  hacer cuando ya tengas el sitio publicado.
+
+QUÉ NO HACE TODAVÍA (sé honesto con tus usuarios)
+  - Funciona en Windows con Edge. No hay versión de celular ni de Mac.
+  - Las alarmas suenan con la ventana abierta o con el icono junto al reloj activo.
+  - Las cuentas son por Google; no hay registro con contraseña.
+  - Antes de publicar, verifica los teléfonos de ayuda de Guatemala (110, 123, 1582).

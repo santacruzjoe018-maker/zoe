@@ -1,0 +1,87 @@
+﻿ZOE AVANZADA
+============
+
+INSTALARLA (una sola vez)
+1. Haz clic derecho en el zip, elige "Extraer todo" y pulsa "Extraer".
+2. En la carpeta que se abre, haz doble clic en "Instalar-Zoe-Avanzada".
+   (Si Windows dice "Windows protegio su PC": "Mas informacion" y
+   "Ejecutar de todas formas".)
+3. Listo: aparece el icono "Zoe Avanzada" en tu escritorio y en el menu Inicio.
+   Desde ahi la abres siempre. Puedes borrar la carpeta descargada.
+
+SI PREFIERES NO INSTALARLA
+Haz doble clic en "Abrir-Zoe". Funciona igual, sin iconos.
+
+LA PRIMERA VEZ
+- Pega tu clave gratuita de Google (sin tarjeta): https://aistudio.google.com/apikey
+- Cuando Edge pida permiso para el microfono, pulsa "Permitir".
+
+QUE HAY DE NUEVO
+- Ver tu pantalla: boton del monitor. Elige la ventana o pestana que quieres mostrar.
+- Archivos, imagenes y capturas: boton del clip, o pega (Ctrl+V) o arrastra.
+- Biblioteca: barra a la izquierda (se oculta con el boton de arriba). Nueva
+  conversacion, Buscar, Carpetas y Recientes; en cada conversacion, los tres
+  puntos permiten renombrar, mover a una carpeta, exportar o borrar.
+- Programar: pidele "hazme un juego en html" o "escribe un script en python".
+  El codigo sale en una tarjeta con Copiar y Guardar (carpeta Documentos\Zoe
+  Proyectos). Zoe NO ejecuta nada. Revisa siempre el codigo antes de usarlo.
+- Conectores: en "Cambiar como programador". ElevenLabs (voz, con tu clave) y
+  otros servicios con direccion https y tu propia clave (hay plantilla de
+  GitHub). Antes de enviar algo a un servicio, Zoe te muestra la peticion y
+  espera tu permiso. Las claves se quedan en este computador.
+- Modo Bienestar: boton del corazon, arriba a la derecha (o di "activa el modo
+  bienestar"). Apoyo emocional con respuestas cortas y cuidadosas. NO es terapia
+  ni reemplaza a un psicologo. La conversacion es privada: no se guarda. Si
+  alguien habla de hacerse dano, Zoe muestra ayuda al instante (1582, 110, 123).
+  Para actualizar la informacion de apoyo: en "Cambiar como programador" pega la
+  direccion https de un archivo bienestar.json; Zoe lo revisa una vez por semana.
+  Verifica los telefonos de ayuda antes de lanzar Zoe al publico.
+- Iniciar sesion: abajo a la izquierda. Pones tu nombre y Zoe te saluda y te
+  trata por tu nombre. Es un perfil en este computador, no una cuenta en internet.
+- Voz: en "Cambiar como programador" hay "Voz de este computador" para elegir la voz
+  que mas te guste y probarla.
+- Modo estudio: boton del birrete, arriba a la derecha (o di "activa el modo
+  estudio"). Abre el navegador y, si quieres, Word, baja un poco el brillo y
+  busca juegos abiertos. Antes de cerrar cualquier juego te pregunta. Al
+  terminar ("desactiva el modo estudio") devuelve el brillo.
+- Opciones web: si preguntas donde comprar o encontrar algo, aparecen de 3 a 5
+  sitios arriba de la barra para abrirlos en tu navegador. (Opciones web)
+- Internet en vivo: boton del globo. Zoe te pide permiso antes de usarlo.
+- Panel de arriba: RAM en uso, procesador y temperatura de tu computador, al dia.
+  Tambien puedes preguntar "como esta mi computadora".
+  La temperatura solo se muestra si es real: con LibreHardwareMonitor abierto
+  (gratis), con una tarjeta NVIDIA, o si Windows la entrega y cambia. Si no,
+  muestra la actividad del disco en vez de un numero que no se mueve.
+- Ajustes: engranaje. "Cambiar base" (colores, voz, internet) y
+  "Cambiar como programador" (funciones, personalidad, modelo, voz, esfera, atajos).
+
+COMO SE USA
+- Habla: Zoe te escucha todo el tiempo y te responde cuando te callas.
+- El boton del microfono la apaga y la enciende.
+- Pidele "abre la calculadora", "abre Word", "busca recetas".
+- Alarmas, eventos y tareas: se piden hablando o escribiendo, sin botones.
+  Ejemplos: "ponme una alarma manana a las 7", "recuerdame llamar a mama en
+  10 minutos", "agendame una reunion el lunes a las 3 de la tarde", "anota que
+  debo comprar leche", "que tareas tengo", "borra la alarma de las 7".
+  En Ajustes hay un boton "Ver mi agenda" (solo para ver, marcar hecha o borrar).
+  IMPORTANTE: Zoe avisa (sonido, voz y notificacion) solo mientras esta abierta;
+  puedes minimizarla, pero si la cierras el aviso aparece al abrirla de nuevo.
+- Correos: pidele "escribe un correo a ana@mail.com sobre la reunion". Zoe
+  redacta el borrador, lo revisas y se abre en tu programa de correo; tu pulsas
+  Enviar. Zoe nunca envia nada sola.
+- Iniciar sesion: con tu correo electronico (se guarda solo en esta computadora)
+  o con Google. Para Google necesitas un ID de cliente gratuito (Ajustes ->
+  Cuenta de Google tiene los pasos). Sin eso, usa el correo.
+- Personalidad: Zoe es un poco mas carinosa y se rie contigo: si dices "jaja"
+  o "es que no se jeje", ella tambien responde con un "jeje" espontaneo.
+- Pronunciacion de nombres: Zoe dice "Joe" como "Yu". Para ensenarle otro:
+  "mi nombre es Ana y se pronuncia Ana" o "pronuncia Joe como yu". Tambien hay
+  un campo en Ajustes, debajo de tu nombre. En pantalla se escribe normal.
+- Las tarjetas de sitios web salen de la esfera y, al cambiar de tema, vuelven a ella.
+- Segundo plano: al abrir Zoe queda un iconito junto al reloj. Si cierras la ventana,
+  las alarmas, eventos y recordatorios te avisan igual (globo y sonido). Clic derecho en
+  el icono: Abrir Zoe, Iniciar con Windows o Salir. Al volver a abrir Zoe te dice lo que sono.
+- Ajustes -> "Privacidad y errores": lee la privacidad y los terminos, y copia el registro
+  de errores si algo falla.
+- Internet en vivo viene encendido. Para lanzar Zoe al publico (servidor con tu clave oculta,
+  instalador .exe, sitio de descarga) mira el paquete Zoe-Lanzamiento.zip.

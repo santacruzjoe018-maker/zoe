@@ -1,0 +1,40 @@
+LISTA DE PRUEBAS (haz esto en 3 o más computadoras con Windows 10/11)
+=====================================================================
+Anota: computadora, versión de Windows, si tiene Edge y qué falló.
+
+INSTALACIÓN
+ [ ] Instalar-Zoe.exe se instala sin pedir permisos de administrador.
+ [ ] Aparece el icono en el escritorio y en el menú Inicio.
+ [ ] Al abrir, se ve la ventana de Zoe y la esfera. No salen ventanas negras.
+ [ ] Desinstalar desde "Aplicaciones instaladas" quita todo y el icono del reloj.
+
+CUENTA Y CEREBRO
+ [ ] "Continuar con Google" abre la ventana de Google y vuelve con tu nombre.
+ [ ] Escribir "hola" responde; hablar con el micrófono funciona (permitir el permiso).
+ [ ] Sin internet: Zoe da un mensaje amable, no un error técnico.
+ [ ] Al llegar al límite diario, el mensaje es amable.
+ [ ] "Borrar mi cuenta" cierra la sesión y no deja entrar con el mismo token.
+
+VOZ
+ [ ] La voz elegida se oye bien (Ximena u otra) y "Joe" se dice como "Yu".
+ [ ] "Escuchar todas las voces" lista las voces del equipo.
+
+AGENDA Y AVISOS
+ [ ] "Ponme una alarma en 2 minutos": suena y sale la tarjeta con la ventana abierta.
+ [ ] Lo mismo con la ventana CERRADA y el icono junto al reloj activo: aparece el globo y suena.
+ [ ] Al reabrir Zoe dice "Mientras estaba cerrada sonó: …".
+ [ ] "Qué tareas tengo" / "borra la alarma de las 7" funcionan.
+ [ ] "Iniciar con Windows" (clic derecho en el icono del reloj) funciona tras reiniciar.
+
+FUNCIONES
+ [ ] "Hay venta de ropa de marca" muestra tarjetas que salen de la esfera; "abre la segunda" la abre.
+ [ ] "Abre la calculadora" abre la calculadora (esto solo se prueba en Windows real).
+ [ ] Modo estudio, estadísticas (RAM/CPU) y "Programar" guardan en Documentos\Zoe Proyectos.
+ [ ] Modo Bienestar: una frase de crisis muestra 110 / 123 / 1582 y no se guarda en el historial.
+ [ ] Correo: "escribe un correo a …" abre el borrador en tu programa de correo, no lo envía.
+ [ ] Ajustes → "Privacidad y términos" se lee completo; "Copiar registro de errores" copia.
+
+SEGURIDAD
+ [ ] Pedir a Zoe abrir un programa raro desde una página web NO lo abre.
+ [ ] Cerrar Zoe y buscar en el Administrador de tareas: no queda ningún proceso de Zoe,
+     salvo el icono del reloj si lo dejaste activo.

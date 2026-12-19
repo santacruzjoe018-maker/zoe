@@ -1,0 +1,13 @@
+name = "zoe-servidor"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GOOGLE_CLIENT_ID = "PEGA-AQUI-TU-ID.apps.googleusercontent.com"
+DAILY_LIMIT = "150"
+MAX_USERS = "0"
+
+# Después de crear el KV (paso 4 del LEEME), pega aquí el id que te da:
+[[kv_namespaces]]
+binding = "USERS"
+id = "PEGA-AQUI-EL-ID-DEL-KV"

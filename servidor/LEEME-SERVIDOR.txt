@@ -1,0 +1,55 @@
+SERVIDOR DE ZOE (para que la gente NO necesite su propia clave)
+================================================================
+Qué hace: guarda TU clave de Gemini en secreto, deja entrar con Google y limita
+cuántos mensajes gasta cada persona por día. Es gratis para empezar (Cloudflare
+Workers tiene un plan gratuito) y tú solo pagas si creces mucho.
+
+Necesitas: una cuenta gratuita de Cloudflare, una cuenta de Google y Node.js
+(nodejs.org, versión LTS) instalado en tu computadora.
+
+PASO 1. Tu clave de Gemini
+  - Entra a aistudio.google.com/apikey y crea una clave. Guárdala; no la compartas.
+
+PASO 2. El ID de cliente de Google (para "Continuar con Google")
+  - Entra a console.cloud.google.com, crea un proyecto.
+  - "APIs y servicios" -> "Pantalla de consentimiento de OAuth": tipo "Externo",
+    pon el nombre Zoe y tu correo. Agrega los permisos: email, profile, openid.
+  - "Credenciales" -> "Crear credenciales" -> "ID de cliente de OAuth" -> tipo
+    "Aplicación web". En "Orígenes autorizados de JavaScript" agrega estos 10:
+      http://127.0.0.1:48721 ... hasta ... http://127.0.0.1:48730
+  - Copia el ID (termina en .apps.googleusercontent.com).
+  - Mientras la app esté en "Pruebas", solo entran los correos que agregues como
+    "usuarios de prueba" (máximo 100). Para abrirla a todos, pulsa "Publicar app".
+    Google puede pedir una verificación breve porque usa el correo y el perfil.
+
+PASO 3. Sube el servidor
+  Abre una terminal en esta carpeta ("servidor") y escribe:
+    npm install -g wrangler
+    wrangler login
+    wrangler kv namespace create USERS
+  Copia el "id" que te muestra y pégalo en wrangler.toml (donde dice PEGA-AQUI-EL-ID-DEL-KV).
+  En wrangler.toml pon también tu ID de Google (GOOGLE_CLIENT_ID) y, si quieres, DAILY_LIMIT
+  (mensajes por persona al día) y MAX_USERS (tope de personas; 0 = sin tope).
+  Luego guarda los dos secretos (te los pide en la terminal):
+    wrangler secret put GEMINI_KEY        (pega tu clave del paso 1)
+    wrangler secret put TOKEN_SECRET      (escribe una frase larga al azar)
+    wrangler deploy
+  Al terminar te da una dirección tipo https://zoe-servidor.TUNOMBRE.workers.dev
+
+PASO 4. Pon el servidor en Zoe
+  - Ejecuta Configurar-Dueno.bat (en la carpeta principal), pega esa dirección y tu ID de Google.
+  - Vuelve a crear el instalador (ver LEEME-LANZAMIENTO.txt).
+
+PASO 5. Revisa que funciona
+  - Instala Zoe, pulsa "Continuar con Google" en el panel de la izquierda y escribe algo.
+  - Si dice "Tu sesión venció": vuelve a iniciar sesión. Si dice "ya usaste todos tus
+    mensajes": llegaste al límite diario.
+
+Seguridad y costos (léelo)
+  - La clave nunca viaja a las computadoras de las personas.
+  - Cada persona gasta de TU cuota de Gemini. Con la clave gratuita Google pone límites
+    diarios; si se llenan, Zoe avisa con un mensaje amable. Para mucha gente necesitarás
+    activar la facturación de Google AI y subir DAILY_LIMIT con cuidado.
+  - Quien tenga el instalador puede iniciar sesión, pero solo gasta lo que permite DAILY_LIMIT.
+  - "Borrar mi cuenta" (menú del perfil) elimina el registro de la persona en tu servidor.
+  - Probar el código del servidor: node test_worker.mjs  (16 pruebas, deben salir OK).
