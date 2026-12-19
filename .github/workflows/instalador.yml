@@ -1,0 +1,38 @@
+# Crea Instalar-Zoe.exe cada vez que subes una versión (etiqueta v1.0.0, v1.0.1...) o lo pides a mano.
+name: Instalador de Zoe
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+jobs:
+  construir:
+    runs-on: windows-latest
+    env:
+      CERT_PFX_BASE64: ${{ secrets.CERT_PFX_BASE64 }}
+      CERT_PASSWORD: ${{ secrets.CERT_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Compilar el instalador
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" instalador\Zoe.iss'
+      # Firma digital (opcional, recomendada): guarda tu certificado como secretos del repositorio
+      # CERT_PFX_BASE64 y CERT_PASSWORD; si no existen, este paso se omite.
+      - name: Firmar (si hay certificado)
+        if: ${{ env.CERT_PFX_BASE64 != '' }}
+        run: |
+          [IO.File]::WriteAllBytes('cert.pfx', [Convert]::FromBase64String($env:CERT_PFX_BASE64))
+          $st = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1
+          & $st.FullName sign /f cert.pfx /p $env:CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 instalador\salida\Instalar-Zoe.exe
+          Remove-Item cert.pfx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Instalar-Zoe
+          path: instalador/salida/Instalar-Zoe.exe
+      - name: Publicar en Releases (solo con etiqueta)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: instalador/salida/Instalar-Zoe.exe
